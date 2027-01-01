@@ -137,7 +137,19 @@ class MainActivity : AppCompatActivity(), LocationListener {
             bounce(it)
             startActivity(Intent(Settings.ACTION_SETTINGS))
         }
-
+tvTripKm.setOnLongClickListener {
+        totalDistanceMeters = 0f
+        lastLocation = null
+        tvTripKm.text = "0.0 km"
+        Toast.makeText(this, "Trip reset", Toast.LENGTH_SHORT).show()
+        true
+    }
+    tvMaxSpeed.setOnLongClickListener {
+        maxSpeedKmh = 0
+        tvMaxSpeed.text = "0 km/h"
+        Toast.makeText(this, "Max speed reset", Toast.LENGTH_SHORT).show()
+        true
+    }
         updateVolumeDisplay()
         startGps()
     }
@@ -246,7 +258,10 @@ class MainActivity : AppCompatActivity(), LocationListener {
         tvSpeed.text = kmh.toString()
         tvGpsStatus.text = "● GPS LIVE"
         tvDriveState.text = if (kmh >= 3) "CRUISING" else "PARKED"
-
+val boost = (kmh.coerceAtMost(120) / 120f)
+    ivCarAnim.alpha = 0.75f + (boost * 0.25f)
+    ivCarAnim.scaleX = 1f + (boost * 0.08f)
+    ivCarAnim.scaleY = 1f + (boost * 0.08f)
         if (kmh > maxSpeedKmh) {
             maxSpeedKmh = kmh
             tvMaxSpeed.text = "$maxSpeedKmh km/h"
