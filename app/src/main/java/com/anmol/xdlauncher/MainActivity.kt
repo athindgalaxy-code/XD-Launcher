@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
     private lateinit var tvDate: TextView
     private lateinit var tvDriveState: TextView
     private lateinit var tvGpsStatus: TextView
+    private lateinit var tvTrackLabel: TextView
     private lateinit var ivCarAnim: ImageView
     private lateinit var tvSpeed: TextView
     private lateinit var tvTripKm: TextView
@@ -75,6 +76,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
         tvDate = findViewById(R.id.tvDate)
         tvDriveState = findViewById(R.id.tvDriveState)
         tvGpsStatus = findViewById(R.id.tvGpsStatus)
+        tvTrackLabel = findViewById(R.id.tvTrackLabel)
         ivCarAnim = findViewById(R.id.ivCarAnim)
         tvSpeed = findViewById(R.id.tvSpeed)
         tvTripKm = findViewById(R.id.tvTripKm)
@@ -101,6 +103,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
             bounce(it)
             isPlaying = !isPlaying
             btnPlayPause.text = if (isPlaying) "⏸" else "▶"
+            tvTrackLabel.text = if (isPlaying) "Media Active" else "Bluetooth Audio"
             sendMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
         }
         findViewById<Button>(R.id.btnNext).setOnClickListener {
@@ -137,19 +140,21 @@ class MainActivity : AppCompatActivity(), LocationListener {
             bounce(it)
             startActivity(Intent(Settings.ACTION_SETTINGS))
         }
-tvTripKm.setOnLongClickListener {
-        totalDistanceMeters = 0f
-        lastLocation = null
-        tvTripKm.text = "0.0 km"
-        Toast.makeText(this, "Trip reset", Toast.LENGTH_SHORT).show()
-        true
-    }
-    tvMaxSpeed.setOnLongClickListener {
-        maxSpeedKmh = 0
-        tvMaxSpeed.text = "0 km/h"
-        Toast.makeText(this, "Max speed reset", Toast.LENGTH_SHORT).show()
-        true
-    }
+
+        tvTripKm.setOnLongClickListener {
+            totalDistanceMeters = 0f
+            lastLocation = null
+            tvTripKm.text = "0.0 km  TRIP"
+            Toast.makeText(this, "Trip reset", Toast.LENGTH_SHORT).show()
+            true
+        }
+        tvMaxSpeed.setOnLongClickListener {
+            maxSpeedKmh = 0
+            tvMaxSpeed.text = "0 km/h  MAX"
+            Toast.makeText(this, "Max speed reset", Toast.LENGTH_SHORT).show()
+            true
+        }
+
         updateVolumeDisplay()
         startGps()
     }
@@ -241,8 +246,13 @@ tvTripKm.setOnLongClickListener {
         try {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 500L, 1f, this)
             tvGpsStatus.text = "● GPS..."
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             tvGpsStatus.text = "● NO GPS"
+        }
+        try {
+            locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 2000L, 5f, this)
+        } catch (_: Exception) {
+            // Ignore if network location is unavailable
         }
     }
 
@@ -258,13 +268,15 @@ tvTripKm.setOnLongClickListener {
         tvSpeed.text = kmh.toString()
         tvGpsStatus.text = "● GPS LIVE"
         tvDriveState.text = if (kmh >= 3) "CRUISING" else "PARKED"
-val boost = (kmh.coerceAtMost(120) / 120f)
-    ivCarAnim.alpha = 0.75f + (boost * 0.25f)
-    ivCarAnim.scaleX = 1f + (boost * 0.08f)
-    ivCarAnim.scaleY = 1f + (boost * 0.08f)
+
+        val boost = (kmh.coerceAtMost(120) / 120f)
+        ivCarAnim.alpha = 0.75f + (boost * 0.25f)
+        ivCarAnim.scaleX = 1f + (boost * 0.08f)
+        ivCarAnim.scaleY = 1f + (boost * 0.08f)
+
         if (kmh > maxSpeedKmh) {
             maxSpeedKmh = kmh
-            tvMaxSpeed.text = "$maxSpeedKmh km/h"
+            tvMaxSpeed.text = "$maxSpeedKmh km/h  MAX"
         }
 
         lastLocation?.let { prev ->
@@ -272,7 +284,7 @@ val boost = (kmh.coerceAtMost(120) / 120f)
             if (delta in 1f..500f) {
                 totalDistanceMeters += delta
                 val km = totalDistanceMeters / 1000f
-                tvTripKm.text = String.format(Locale.getDefault(), "%.1f km", km)
+                tvTripKm.text = String.format(Locale.getDefault(), "%.1f km  TRIP", km)
             }
         }
         lastLocation = location
