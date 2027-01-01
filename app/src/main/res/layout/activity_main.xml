@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#040609"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,7 +14,7 @@
         android:orientation="horizontal"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="4dp">
 
         <TextView
             android:id="@+id/tvClock"
@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:text="00:00"
             android:textColor="#F8FAFC"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <TextView
@@ -33,7 +33,7 @@
             android:letterSpacing="0.04"
             android:text="Fri, Jan 1"
             android:textColor="#64748B"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <View
             android:layout_width="0dp"
@@ -46,10 +46,10 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_glow_pill"
             android:letterSpacing="0.18"
-            android:paddingStart="18dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="18dp"
-            android:paddingBottom="5dp"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="4dp"
             android:text="PARKED"
             android:textColor="#38BDF8"
             android:textSize="10sp"
@@ -79,12 +79,12 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="0.95"
             android:background="@drawable/bg_glass_panel"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="10dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -92,18 +92,18 @@
                 android:letterSpacing="0.22"
                 android:text="AUDIO DECK"
                 android:textColor="#38BDF8"
-                android:textSize="10sp"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvTrackLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="14dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="8dp"
                 android:text="Bluetooth Audio"
                 android:textColor="#F8FAFC"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -114,56 +114,56 @@
 
                 <Button
                     android:id="@+id/btnPrev"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_pill_dark"
                     android:text="⏮"
                     android:textColor="#94A3B8"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
 
                 <Button
                     android:id="@+id/btnPlayPause"
-                    android:layout_width="78dp"
-                    android:layout_height="78dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
                     android:background="@drawable/bg_play_ring"
                     android:text="▶"
                     android:textColor="#38BDF8"
-                    android:textSize="26sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
 
                 <Button
                     android:id="@+id/btnNext"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:background="@drawable/bg_pill_dark"
                     android:text="⏭"
                     android:textColor="#94A3B8"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnVolDown"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:background="@drawable/bg_pill_dark"
                     android:text="−"
                     android:textColor="#94A3B8"
-                    android:textSize="18sp" />
+                    android:textSize="16sp" />
 
                 <ProgressBar
                     android:id="@+id/volumeBar"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="0dp"
-                    android:layout_height="10dp"
+                    android:layout_height="8dp"
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_weight="1"
@@ -173,19 +173,19 @@
 
                 <Button
                     android:id="@+id/btnVolUp"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:background="@drawable/bg_pill_dark"
                     android:text="+"
                     android:textColor="#94A3B8"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tvVolPercent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:letterSpacing="0.16"
                 android:text="VOL 50%"
                 android:textColor="#64748B"
@@ -199,11 +199,11 @@
             android:background="@drawable/bg_glass_panel"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="6dp">
 
             <FrameLayout
-                android:layout_width="116dp"
-                android:layout_height="116dp"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
                 android:background="@drawable/bg_speed_arc">
 
                 <LinearLayout
@@ -219,7 +219,7 @@
                         android:includeFontPadding="false"
                         android:text="0"
                         android:textColor="#FFFFFF"
-                        android:textSize="46sp"
+                        android:textSize="38sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -228,25 +228,27 @@
                         android:letterSpacing="0.12"
                         android:text="km/h"
                         android:textColor="#38BDF8"
-                        android:textSize="11sp"
+                        android:textSize="10sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </FrameLayout>
 
             <ImageView
                 android:id="@+id/ivCarAnim"
-                android:layout_width="245dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="-6dp"
+                android:layout_width="180dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:contentDescription="Chase cam car"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_car_chase" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:gravity="center"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -261,7 +263,7 @@
                         android:layout_height="wrap_content"
                         android:text="0.0 km"
                         android:textColor="#E2E8F0"
-                        android:textSize="15sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -270,7 +272,7 @@
                         android:letterSpacing="0.16"
                         android:text="TRIP"
                         android:textColor="#64748B"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -286,7 +288,7 @@
                         android:layout_height="wrap_content"
                         android:text="0 km/h"
                         android:textColor="#E2E8F0"
-                        android:textSize="15sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -295,7 +297,7 @@
                         android:letterSpacing="0.16"
                         android:text="MAX"
                         android:textColor="#64748B"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
@@ -303,18 +305,18 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/bg_glass_panel"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
 
         <Button
             android:id="@+id/btnYouTube"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="34dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_pill_dark"
@@ -327,7 +329,7 @@
         <Button
             android:id="@+id/btnMaps"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="34dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_pill_dark"
@@ -339,7 +341,7 @@
         <Button
             android:id="@+id/btnAllApps"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="34dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_pill_dark"
@@ -351,7 +353,7 @@
         <Button
             android:id="@+id/btnSettings"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="34dp"
             android:layout_weight="1"
             android:background="@drawable/bg_pill_dark"
             android:text="⚙  Settings"
