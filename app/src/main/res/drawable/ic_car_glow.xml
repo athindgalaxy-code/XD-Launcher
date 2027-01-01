@@ -8,16 +8,22 @@
         android:fillColor="#1A38BDF8"
         android:pathData="M24,48 L136,48 C144,48 148,44 148,38 L142,27 C139,23 134,21 127,20 L107,19 L92,9 C88,6 83,5 77,5 L54,5 C47,5 41,8 37,13 L25,24 C17,26 12,31 12,38 C12,44 16,48 24,48 Z" />
     <path
+        android:fillColor="#0B111B"
         android:strokeColor="#38BDF8"
         android:strokeWidth="2.5"
         android:strokeLineJoin="round"
-        android:fillColor="#0B111B"
         android:pathData="M24,46 L136,46 C142,46 145,43 145,38 L140,28 C137,24 132,23 126,22 L106,21 L91,11 C87,8 83,7 77,7 L54,7 C48,7 43,10 39,14 L27,25 C19,27 15,32 15,38 C15,43 18,46 24,46 Z" />
     <path
         android:fillColor="#1E293B"
         android:pathData="M46,23 L82,23 L82,12 L55,12 C51,12 48,14 46,17 Z M88,23 L121,23 L103,12 L88,12 Z" />
-    <circle android:cx="42" cy="46" r="10" android:fillColor="#07090D" />
-    <circle android:cx="42" cy="46" r="6.5" android:strokeColor="#38BDF8" android:strokeWidth="2" android:fillColor="#111827" />
-    <circle android:cx="120" cy="46" r="10" android:fillColor="#07090D" />
-    <circle android:cx="120" cy="46" r="6.5" android:strokeColor="#38BDF8" android:strokeWidth="2" android:fillColor="#111827" />
+    <path
+        android:fillColor="#07090D"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2"
+        android:pathData="M32,46 A10,10 0 1,0 52,46 A10,10 0 1,0 32,46 Z" />
+    <path
+        android:fillColor="#07090D"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2"
+        android:pathData="M110,46 A10,10 0 1,0 130,46 A10,10 0 1,0 110,46 Z" />
 </vector>
